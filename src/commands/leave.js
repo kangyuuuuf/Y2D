@@ -1,4 +1,4 @@
-import { SlashCommandBuilder } from "discord.js";
+import { MessageFlags, SlashCommandBuilder } from "discord.js";
 import { leaveChannel } from "../music/player.js";
 
 export const data = new SlashCommandBuilder()
@@ -8,7 +8,10 @@ export const data = new SlashCommandBuilder()
 export async function execute(interaction) {
   const memberChannel = interaction.member?.voice?.channel;
   if (!memberChannel) {
-    await interaction.reply({ content: "你需要先加入语音频道。", ephemeral: true });
+    await interaction.reply({
+      content: "你需要先加入语音频道。",
+      flags: MessageFlags.Ephemeral
+    });
     return;
   }
 

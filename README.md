@@ -19,7 +19,7 @@ Minimal but production-quality Discord music bot using:
 - Per-guild FIFO queue
 - Auto play next song when current ends
 - YouTube search or direct URL play
-- Single-user control (`ALLOWED_USER_ID`)
+- Allowed-user control (`ALLOWED_USER_ID`, supports multiple IDs)
 
 ## Project Structure
 
@@ -61,8 +61,12 @@ cp .env.example .env
 ```env
 DISCORD_TOKEN=your_bot_token
 CLIENT_ID=your_application_client_id
-GUILD_ID=your_test_server_guild_id
-ALLOWED_USER_ID=your_discord_user_id
+# Optional: fast registration in one or multiple test guilds
+GUILD_IDS=123456789012345678,987654321098765432
+# Optional legacy single guild
+# GUILD_ID=your_test_server_guild_id
+# one or more IDs, separated by commas
+ALLOWED_USER_ID=your_discord_user_id,another_discord_user_id
 ```
 
 ## Register Slash Commands
@@ -73,6 +77,9 @@ Run once after editing commands:
 npm run register
 ```
 
+If `GUILD_IDS`/`GUILD_ID` is set, commands are registered to those guilds (fast propagation).
+If both are unset, commands are registered globally (slower propagation, available in all servers).
+
 ## Run the Bot
 
 ```bash
@@ -81,7 +88,7 @@ npm start
 
 ## Usage
 
-- Join a voice channel as the allowed user.
+- Join any voice channel where the bot has View/Connect/Speak permissions (as the allowed user).
 - Use `/play` with:
   - a YouTube URL, or
   - a search query (first result is selected).
@@ -90,6 +97,7 @@ npm start
 
 ## Notes
 
-- Only `ALLOWED_USER_ID` can control the bot; other users are ignored.
+- Only users listed in `ALLOWED_USER_ID` can control the bot; other users are ignored.
+- Multi-server registration is supported via `GUILD_IDS` (or `GUILD_ID`).
 - Queue is isolated per guild.
 - When stream/playback errors happen, the bot attempts to continue with next song.
